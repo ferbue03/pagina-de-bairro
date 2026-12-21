@@ -16,6 +16,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Meta Pixel · Nexofy -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1122036487545151');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1122036487545151&ev=PageView&noscript=1"/></noscript>
+<script src="https://appnexofy.com.br/nexofy.js"
+        data-public-key="cmxqiradg00g9kz08v0fgnf5s"
+        data-auto-page-view="true"></script>
 <style>
 :root{color-scheme:dark;--sun:#ffd400;--gold:#c9a24a;--night:#050505;--coal:#121212;--ink:#f4f1e6;--dim:#a8a39a}
 *{box-sizing:border-box;min-width:0}
@@ -350,6 +366,7 @@ footer{background:var(--night);padding:70px 0 34px;overflow:hidden}
   document.querySelectorAll('.cta').forEach(a => {
     a.textContent = label;
     if (href) { a.href = href; a.target = '_blank'; a.rel = 'noopener'; }
+    a.addEventListener('click', () => { if (window.fbq && href === CONFIG.CHECKOUT) fbq('track', 'InitiateCheckout', { content_name: 'Método Página de Bairro' }); });
   });
 
   // Rolagem
